@@ -1,0 +1,13 @@
+*.vsix
+CodeMentor-*.zip
+CodeStudy-*.zip
+SHA256SUMS.txt
+node_modules/
+.codestudy-*/
+.codestudy/
+.env
+.env.*
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db

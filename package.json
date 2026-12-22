@@ -1,0 +1,291 @@
+{
+  "name": "codestudy",
+  "displayName": "CodeMentor · 代码复盘",
+  "description": "一个能够观察你的编程过程、理解你的思考习惯、发现知识盲区的开源 AI 编程教练。",
+  "version": "1.0.1",
+  "publisher": "codestudy-local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xxxpixel-x/CodeMentor.git"
+  },
+  "homepage": "https://github.com/xxxpixel-x/CodeMentor#readme",
+  "bugs": {
+    "url": "https://github.com/xxxpixel-x/CodeMentor/issues"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education"
+  ],
+  "main": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codestudy.start",
+        "title": "开始学习（当前文件 · 本地历史和 Codex）",
+        "category": "代码复盘",
+        "icon": "$(play)"
+      },
+      {
+        "command": "codestudy.private",
+        "title": "开始私密练习（仅内存）",
+        "category": "代码复盘",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "codestudy.startReplay",
+        "title": "开始带回放的学习（代码片段仅留本轮内存）",
+        "category": "代码复盘",
+        "icon": "$(history)"
+      },
+      {
+        "command": "codestudy.pause",
+        "title": "暂停或继续记录",
+        "category": "代码复盘",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "codestudy.stop",
+        "title": "停止记录",
+        "category": "代码复盘",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "codestudy.review",
+        "title": "打开复盘面板",
+        "category": "代码复盘",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "codestudy.inspect",
+        "title": "逐行复盘和标记",
+        "category": "代码复盘",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "codestudy.summary",
+        "title": "查看本轮报告",
+        "category": "代码复盘",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "codestudy.replay",
+        "title": "回放本轮代码变化",
+        "category": "代码复盘",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "codestudy.heat",
+        "title": "显示或隐藏行内统计",
+        "category": "代码复盘",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "codestudy.quiet",
+        "title": "切换本轮主动提示",
+        "category": "代码复盘",
+        "icon": "$(bell)"
+      },
+      {
+        "command": "codestudy.history",
+        "title": "学习历史",
+        "category": "代码复盘",
+        "icon": "$(library)"
+      },
+      {
+        "command": "codestudy.today",
+        "title": "今日复盘",
+        "category": "代码复盘",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "codestudy.practice",
+        "title": "针对练习",
+        "category": "代码复盘",
+        "icon": "$(book)"
+      },
+      {
+        "command": "codestudy.copy",
+        "title": "复制给 Codex 的提问",
+        "category": "代码复盘",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "codestudy.live",
+        "title": "在项目中保存实时摘要",
+        "category": "代码复盘",
+        "icon": "$(save)"
+      },
+      {
+        "command": "codestudy.clear",
+        "title": "清空内存中的记录",
+        "category": "代码复盘",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "codestudy.forget",
+        "title": "清除本项目学习历史",
+        "category": "代码复盘",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codestudy.help",
+        "title": "使用与隐私",
+        "category": "代码复盘",
+        "icon": "$(question)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "codestudy.panel",
+          "name": "CodeMentor · 代码复盘",
+          "visibility": "visible",
+          "when": "isWorkspaceTrusted"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "codestudy.panel",
+        "contents": "在编辑器打开一个本地文件，选择本轮记录方式。\n[开始学习](command:codestudy.start)\n统计保存在本机，Codex 可按项目读取。\n[带回放学习](command:codestudy.startReplay)\n额外保留本轮代码片段，仅在内存中对比。\n[私密练习](command:codestudy.private)\n不写入历史，不共享本轮记录。\n[使用与隐私](command:codestudy.help)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "codestudy.start",
+          "when": "view == codestudy.panel && !codestudy.running",
+          "group": "navigation@1"
+        },
+        {
+          "command": "codestudy.pause",
+          "when": "view == codestudy.panel && codestudy.running",
+          "group": "navigation@2"
+        },
+        {
+          "command": "codestudy.stop",
+          "when": "view == codestudy.panel && codestudy.running",
+          "group": "navigation@3"
+        },
+        {
+          "command": "codestudy.heat",
+          "when": "view == codestudy.panel",
+          "group": "navigation@4"
+        },
+        {
+          "command": "codestudy.copy",
+          "when": "view == codestudy.panel",
+          "group": "navigation@5"
+        },
+        {
+          "command": "codestudy.startReplay",
+          "when": "view == codestudy.panel && !codestudy.running",
+          "group": "actions@1"
+        },
+        {
+          "command": "codestudy.private",
+          "when": "view == codestudy.panel && !codestudy.running",
+          "group": "actions@2"
+        },
+        {
+          "command": "codestudy.review",
+          "when": "view == codestudy.panel",
+          "group": "actions@3"
+        },
+        {
+          "command": "codestudy.history",
+          "when": "view == codestudy.panel",
+          "group": "actions@4"
+        },
+        {
+          "command": "codestudy.today",
+          "when": "view == codestudy.panel",
+          "group": "actions@5"
+        },
+        {
+          "command": "codestudy.replay",
+          "when": "view == codestudy.panel",
+          "group": "actions@6"
+        },
+        {
+          "command": "codestudy.practice",
+          "when": "view == codestudy.panel",
+          "group": "actions@7"
+        },
+        {
+          "command": "codestudy.live",
+          "when": "view == codestudy.panel",
+          "group": "actions@8"
+        },
+        {
+          "command": "codestudy.clear",
+          "when": "view == codestudy.panel",
+          "group": "actions@9"
+        },
+        {
+          "command": "codestudy.forget",
+          "when": "view == codestudy.panel",
+          "group": "actions@10"
+        },
+        {
+          "command": "codestudy.help",
+          "when": "view == codestudy.panel",
+          "group": "actions@11"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "codestudy.review",
+          "when": "resourceScheme == file",
+          "group": "codestudy@2"
+        },
+        {
+          "command": "codestudy.start",
+          "when": "resourceScheme == file && !codestudy.running",
+          "group": "codestudy@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeMentor · 代码复盘",
+      "properties": {
+        "codestudy.nudges": {
+          "type": "boolean",
+          "default": true,
+          "description": "同时出现停顿和多组删改或错误信号时，给出本地引导问题。"
+        },
+        "codestudy.nudgeSeconds": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 8,
+          "maximum": 90,
+          "description": "触发提示前等待的秒数。"
+        },
+        "codestudy.showHeatmap": {
+          "type": "boolean",
+          "default": true,
+          "description": "开始记录时显示行内统计与概览标记。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npm exec --yes --ignore-scripts --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --githubBranch main --out CodeMentor-1.0.1.vsix"
+  },
+  "extensionKind": [
+    "ui"
+  ]
+}
